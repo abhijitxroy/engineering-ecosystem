@@ -21,8 +21,13 @@ This repository provides:
 
 ## Ecosystem Overview
 
-![Engineering Ecosystem Overview](diagrams/ecosystem-overview_v1.0.0.png)
+![Engineering Ecosystem Overview](assets/ecosystem-overview_v1.0.0.png)
 
+---
+
+## Repository Portfolio Map
+
+![Repository Portfolio Map](assets/engineering-ecosystem-repositories_v1.0.0.png)
 ---
 
 ## Vision
@@ -44,25 +49,9 @@ The objective is building a connected engineering knowledge system that explains
 
 ## Engineering Ecosystem Model
 
-```text
-                 Public Profile
-                       |
-                       ↓
-          engineering-ecosystem
-          (Portfolio Hub)
-                       |
-       --------------------------------
-       |              |               |
-       ↓              ↓               ↓
+The ecosystem connects specialized engineering repositories with practical implementation projects.
 
- backend-engineering   architecture   cloud/platform
-
-       |
-       ↓
-
-        engineering-lab
-        (Real Projects)
-```
+![Engineering Ecosystem Repository Model](assets/engineering-ecosystem-repositories_v1.0.0.png)
 
 The ecosystem is organized around a central portfolio repository that connects engineering knowledge, domain-focused repositories, and practical implementation projects.
 
