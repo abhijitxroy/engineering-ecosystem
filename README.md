@@ -42,25 +42,39 @@ The objective is building a connected engineering knowledge system that explains
 
 ---
 
-## Engineering Journey
+## Engineering Ecosystem Model
 
 ```text
-Operating Systems & Networking
-            ↓
-Backend Engineering
-            ↓
-Software Architecture & System Design
-            ↓
-Cloud Infrastructure
-            ↓
-DevOps & Delivery Engineering
-            ↓
-Platform Engineering
-            ↓
-AI Engineering
+                 Public Profile
+                       |
+                       ↓
+          engineering-ecosystem
+          (Portfolio Hub)
+                       |
+       --------------------------------
+       |              |               |
+       ↓              ↓               ↓
+
+ backend-engineering   architecture   cloud/platform
+
+       |
+       ↓
+
+        engineering-lab
+        (Real Projects)
 ```
 
-This progression reflects how modern engineering systems are built and operated in production environments.
+The ecosystem is organized around a central portfolio repository that connects engineering knowledge, domain-focused repositories, and practical implementation projects.
+
+```
+Engineering Knowledge
+        ↓
+Domain Repositories
+        ↓
+Production-Focused Projects
+```
+
+Each repository has a clear ownership boundary and demonstrates a specific engineering capability.
 
 ---
 
@@ -75,7 +89,8 @@ engineering-ecosystem
 ├── cloud-infrastructure-platform
 ├── devops-release-quality-engineering
 ├── platform-engineering-playbook
-└── ai-engineering-agents-platform
+├── ai-engineering-agents-platform
+└── engineering-lab
 ```
 
 ---
@@ -84,13 +99,14 @@ engineering-ecosystem
 
 | Repository | Focus Area | Primary Topics |
 |------------|------------|----------------|
-| operating-system-networking-security | Systems Foundation | Linux, Operating Systems, Networking, Security |
-| backend-engineering | Application Engineering | Java, Spring Boot, APIs, Databases, Messaging |
-| software-architecture-system-design | Architecture & Design | HLD, LLD, Scalability, Design Patterns |
-| cloud-infrastructure-platform | Infrastructure Engineering | Cloud, Kubernetes, Terraform, Observability |
-| devops-release-quality-engineering | Delivery Engineering | CI/CD, Testing, Release Engineering |
-| platform-engineering-playbook | Platform Engineering | Internal Platforms, Developer Experience, IDP |
-| ai-engineering-agents-platform | AI Engineering | Agents, MCP, A2A, LLM Engineering |
+| [operating-system-networking-security](https://github.com/abhijitxroy/operating-system-networking-security) | Systems Foundation | Linux, Operating Systems, Networking, Security |
+| [backend-engineering](https://github.com/abhijitxroy/backend-engineering) | Application Engineering | Java, Spring Boot, APIs, Databases, Messaging |
+| [software-architecture-system-design](https://github.com/abhijitxroy/software-architecture-system-design) | Architecture & Design | HLD, LLD, Scalability, Design Patterns |
+| [cloud-infrastructure-platform](https://github.com/abhijitxroy/cloud-infrastructure-platform) | Infrastructure Engineering | Cloud, Kubernetes, Terraform, Observability |
+| [devops-release-quality-engineering](https://github.com/abhijitxroy/devops-release-quality-engineering) | Delivery Engineering | CI/CD, Testing, Release Engineering |
+| [platform-engineering-playbook](https://github.com/abhijitxroy/platform-engineering-playbook) | Platform Engineering | Internal Platforms, Developer Experience, IDP |
+| [ai-engineering-agents-platform](https://github.com/abhijitxroy/ai-engineering-agents-platform) | AI Engineering | Agents, MCP, A2A, LLM Engineering |
+| [engineering-lab](https://github.com/abhijitxroy/engineering-lab) | Practical Engineering Projects | Backend services, applications, infrastructure, experiments |
 
 ---
 
@@ -117,6 +133,12 @@ Repositories focused on building and operating production systems.
 Repositories focused on modern AI systems and agent platforms.
 
 - ai-engineering-agents-platform
+
+### Engineering Projects
+
+Repositories focused on practical implementation and production-style projects.
+
+- engineering-lab
 
 ---
 
@@ -173,6 +195,7 @@ Future expansion areas may include:
 - Edge Computing
 - Distributed Systems Research
 - Production Scenario Libraries
+- Engineering Case Studies
 - Ecosystem Architecture Diagrams
 
 Future additions should align with the overall engineering ecosystem and maintain clear ownership boundaries.
