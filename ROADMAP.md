@@ -59,7 +59,7 @@ platform-engineering-playbook
 ### AI Engineering
 
 ```text
-ai-engineering-agents-platform
+ai-engineering
 ```
 
 ---
@@ -74,7 +74,7 @@ ai-engineering-agents-platform
 | operating-system-networking-security | Foundation Complete |
 | devops-release-quality-engineering | Growing |
 | platform-engineering-playbook | Growing |
-| ai-engineering-agents-platform | Early Foundation |
+| ai-engineering | Early Foundation |
 
 ---
 
@@ -274,7 +274,7 @@ Future additions should:
 operating-system-networking-security
 platform-engineering-playbook
 devops-release-quality-engineering
-ai-engineering-agents-platform
+ai-engineering
 ```
 
 ### Maintenance Mode

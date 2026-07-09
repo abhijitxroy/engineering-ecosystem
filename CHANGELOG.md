@@ -45,7 +45,7 @@ Initial ecosystem repositories:
 - cloud-infrastructure-platform
 - devops-release-quality-engineering
 - platform-engineering-playbook
-- ai-engineering-agents-platform
+- ai-engineering
 
 ### Documentation
 

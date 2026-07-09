@@ -73,7 +73,7 @@ engineering-ecosystem
 ├── cloud-infrastructure-platform
 ├── devops-release-quality-engineering
 ├── platform-engineering-playbook
-├── ai-engineering-agents-platform
+├── ai-engineering
 └── engineering-lab
 ```
 
@@ -89,7 +89,7 @@ engineering-ecosystem
 | [cloud-infrastructure-platform](https://github.com/abhijitxroy/cloud-infrastructure-platform) | Infrastructure Engineering | Cloud, Kubernetes, Terraform, Observability |
 | [devops-release-quality-engineering](https://github.com/abhijitxroy/devops-release-quality-engineering) | Delivery Engineering | CI/CD, Testing, Release Engineering |
 | [platform-engineering-playbook](https://github.com/abhijitxroy/platform-engineering-playbook) | Platform Engineering | Internal Platforms, Developer Experience, IDP |
-| [ai-engineering-agents-platform](https://github.com/abhijitxroy/ai-engineering-agents-platform) | AI Engineering | Agents, MCP, A2A, LLM Engineering |
+| [ai-engineering](https://github.com/abhijitxroy/ai-engineering) | AI Engineering | Agents, MCP, A2A, LLM Engineering |
 | [engineering-lab](https://github.com/abhijitxroy/engineering-lab) | Practical Engineering Projects | Backend services, applications, infrastructure, experiments |
 
 ---
@@ -116,7 +116,7 @@ Repositories focused on building and operating production systems.
 
 Repositories focused on modern AI systems and agent platforms.
 
-- ai-engineering-agents-platform
+- ai-engineering
 
 ### Engineering Projects
 
@@ -145,7 +145,7 @@ Repositories may reference concepts from other repositories, but ownership remai
 | System Design | software-architecture-system-design |
 | Platform Engineering | platform-engineering-playbook |
 | CI/CD | devops-release-quality-engineering |
-| AI Agents | ai-engineering-agents-platform |
+| AI Agents | ai-engineering |
 
 ---
 

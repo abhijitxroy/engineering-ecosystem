@@ -44,7 +44,7 @@ cloud-infrastructure-platform
 devops-release-quality-engineering
 platform-engineering-playbook
 
-ai-engineering-agents-platform
+ai-engineering
 ```
 
 Repository renaming should be avoided unless absolutely necessary.
@@ -75,9 +75,9 @@ Repositories may reference concepts from other repositories, but ownership remai
 | Release Engineering | devops-release-quality-engineering |
 | Platform Engineering | platform-engineering-playbook |
 | Developer Experience | platform-engineering-playbook |
-| AI Agents | ai-engineering-agents-platform |
-| MCP | ai-engineering-agents-platform |
-| A2A | ai-engineering-agents-platform |
+| AI Agents | ai-engineering |
+| MCP | ai-engineering |
+| A2A | ai-engineering |
 
 ---
 
