@@ -46,7 +46,7 @@ The objective is building a connected engineering knowledge system that explains
 
 The ecosystem connects specialized engineering repositories with practical implementation projects.
 
-![Engineering Ecosystem Repository Model](assets/engineering-ecosystem-repositories_v1.0.0.png)
+![Engineering Ecosystem Repository Model](assets/engineering-ecosystem-repositories_v1.1.0.png)
 
 The ecosystem is organized around a central portfolio repository that connects engineering knowledge, domain-focused repositories, and practical implementation projects.
 
