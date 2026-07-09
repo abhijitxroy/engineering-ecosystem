@@ -25,11 +25,6 @@ This repository provides:
 
 ---
 
-## Repository Portfolio Map
-
-![Repository Portfolio Map](assets/engineering-ecosystem-repositories_v1.0.0.png)
----
-
 ## Vision
 
 Build a production-focused engineering ecosystem that helps engineers understand how modern software systems are designed, built, deployed, operated, scaled, secured, and maintained.
