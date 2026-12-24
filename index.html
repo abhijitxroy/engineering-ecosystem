@@ -1796,6 +1796,7 @@ function renderNav(){
  drawLibrary();
 }
 function setActive(){syncLibrary();document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view==='home'&&!currentSection&&!currentDoc||b.dataset.section===currentSection&&!currentFolder&&!currentDoc));document.querySelectorAll('.folder-item').forEach(b=>b.classList.toggle('active',b.dataset.folder===currentFolder&&!currentDoc));}
+const publicEntryCount=781;
 
 const domainInfo=[
  ["operating-system-networking-security","Operating Systems & Networking","Systems Foundation","Linux, operating systems, networking, security","Understand the foundation","green",'<rect x="3" y="4" width="18" height="13" rx="2"/><path d="m7 8 3 3-3 3m5 0h4m-4 3v4m-4 0h8"/>'],
@@ -1810,6 +1811,7 @@ const domainInfo=[
 const domainIcon=path=>'<svg class="engineering-icon" viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';
 const domainLink=domain=>routeFor("area",domain[0]);
 const externalRepo=slug=>'https://github.com/abhijitxroy/'+slug;
+const domainSite=slug=>"https://abhijitxroy.github.io/"+slug+"/";
 const tone=domain=>' data-domain-tone="'+domain[5]+'"';
 function dashboard(){
  const journey=domainInfo.slice(0,7);
@@ -1825,18 +1827,18 @@ function dashboard(){
   ["Long-term maintainability","◇"],["Clear ownership","⌘"],["Readable documentation","▤"]
  ];
  const domainTitle=(d,slug=false)=>'<a href="'+domainLink(d)+'"'+tone(d)+'>'+domainIcon(d[6])+esc(slug?d[0]:d[1])+'</a>';
- const repositoryRows=domainInfo.map((d,i)=>'<tr><td>'+(i+1)+'</td><td>'+domainTitle(d,true)+'</td><td>'+esc(d[2])+'</td><td>'+esc(d[3])+'</td><td><a target="_blank" rel="noopener noreferrer" class="info-pill" data-tone="green" href="'+externalRepo(d[0])+'">GitHub ↗</a></td></tr>').join("");
+ const repositoryRows=domainInfo.map((d,i)=>'<tr><td>'+(i+1)+'</td><td>'+domainTitle(d,true)+'</td><td>'+esc(d[2])+'</td><td>'+esc(d[3])+'</td><td><a target="_blank" rel="noopener noreferrer" class="info-pill" data-tone="green" href="'+(d[0]==="engineering-lab"?externalRepo(d[0]):domainSite(d[0]))+'">'+(d[0]==="engineering-lab"?"Private repo ↗":"Library ↗")+'</a></td></tr>').join("");
  return '<div class="engineering-dashboard">'+
   '<section class="engineering-hero" aria-labelledby="engineering-title"><div class="engineering-hero-main"><div class="engineering-identity">'+domainIcon(domainInfo[1][6])+'<div><h1 id="engineering-title">Engineering <span>Ecosystem</span></h1><p class="engineering-tagline">One ecosystem. Many domains. Continuous learning.</p><p>Explore how modern software systems are designed, built, deployed, operated, and evolved.</p></div></div><nav class="engineering-domains" aria-label="Engineering disciplines">'+journey.map(d=>'<a href="'+domainLink(d)+'"'+tone(d)+'><span class="engineering-hex">'+domainIcon(d[6])+'</span><strong>'+esc(d[1])+'</strong></a>').join("")+'</nav></div>'+
   '<ul class="engineering-values">'+[principles[0],principles[1],principles[2],["Long-term knowledge system","▤"]].map(([label,icon])=>'<li><span aria-hidden="true">'+icon+'</span>'+label+'</li>').join("")+'</ul></section>'+
   '<section class="engineering-journey" aria-labelledby="journey-title"><h2 id="journey-title">Engineering Journey</h2><ol>'+journey.map((d,i)=>'<li'+tone(d)+'><a href="'+domainLink(d)+'"><span class="engineering-step">'+(i+1)+'</span><strong>'+esc(d[1])+'</strong>'+domainIcon(d[6])+'<small>'+esc(d[4])+'</small></a></li>').join("")+'</ol></section>'+
   '<div class="engineering-panels engineering-middle">'+
   '<section class="engineering-panel engineering-map"><h2>Ecosystem Map</h2><div class="engineering-map-body"><div class="engineering-wheel" aria-hidden="true"><span>Engineering<br>Ecosystem</span></div><div class="engineering-map-groups">'+groups.map(([name,domains,color])=>'<div data-domain-tone="'+color+'"><h3>'+name+'</h3><ul>'+domains.map(d=>'<li><a href="'+domainLink(d)+'">'+esc(d[1])+'</a></li>').join("")+'</ul></div>').join("")+'</div></div></section>'+
-  '<section class="engineering-panel engineering-repositories"><h2>Repositories Overview</h2><div class="engineering-panel-body"><table id="engineering-repositories"><thead><tr><th scope="col">#</th><th scope="col">Repository</th><th scope="col">Focus Area</th><th scope="col">Key Technologies</th><th scope="col">Source</th></tr></thead><tbody>'+repositoryRows+'</tbody></table></div></section>'+
+  '<section class="engineering-panel engineering-repositories"><h2>Repositories Overview</h2><div class="engineering-panel-body"><table id="engineering-repositories"><thead><tr><th scope="col">#</th><th scope="col">Repository</th><th scope="col">Focus Area</th><th scope="col">Key Technologies</th><th scope="col">Access</th></tr></thead><tbody>'+repositoryRows+'</tbody></table></div></section>'+
   '<section class="engineering-panel engineering-ownership"><h2>Repository Ownership Tree</h2><div class="engineering-panel-body"><strong>'+domainIcon('<path d="M3 6h7l2 2h9v12H3Z"/>')+' engineering-ecosystem/</strong><ul>'+domainInfo.map(d=>'<li>'+domainTitle(d,true)+'</li>').join("")+'</ul><p>Each repository owns its primary domain. Engineering Lab contains practical implementation projects.</p></div></section>'+
   '</div><div class="engineering-panels engineering-bottom">'+
   '<section class="engineering-panel"><h2>Guiding Principles</h2><ul class="engineering-principles">'+principles.map(([label,icon])=>'<li><span aria-hidden="true">'+icon+'</span>'+label+'</li>').join("")+'</ul></section>'+
-  '<section class="engineering-panel"><h2>Current Status</h2><ul class="engineering-metrics"><li data-domain-tone="green"><strong>'+domainInfo.length+'</strong>Linked repositories</li><li data-domain-tone="blue"><strong>'+journey.length+'</strong>Engineering disciplines</li><li data-domain-tone="violet"><strong>'+groups[3][1].length+'</strong>Project repository</li></ul></section>'+
+  '<section class="engineering-panel"><h2>Current Status</h2><ul class="engineering-metrics"><li data-domain-tone="green"><strong>'+domainInfo.length+'</strong>Linked repositories</li><li data-domain-tone="blue"><strong>'+journey.length+'</strong>Engineering disciplines</li><li data-domain-tone="violet"><strong>'+publicEntryCount.toLocaleString()+'</strong>Public entries</li></ul></section>'+
   '<section class="engineering-panel"><h2>Future Roadmap</h2><ol class="engineering-roadmap">'+roadmap.map((d,i)=>'<li><span aria-hidden="true">'+(i+1)+'</span>'+esc(d)+'</li>').join("")+'</ol></section></div></div>';
 }
 
@@ -1971,7 +1973,7 @@ function listView(section,folder="",historyEntry=true){
  <div class="area-header-main"><div class="area-title"><span class="area-glyph">${areaIcon(folder?folderShape(folder):sidebarShapes[section])}</span>
  <div><h2>${esc(label)}</h2>${folder?"":`<p>${esc(areaText[section])}</p>`}</div></div>
  <div class="area-filter">${filterIcon}<input class="text-filter" id="moduleFilter" type="search" aria-label="Filter topics and entries" placeholder="Filter topics and entries…"></div></div>
- ${areaFacts(section,folder)}<p><a class="info-pill" data-tone="violet" href="${folderLink(section)}" target="_blank" rel="noopener noreferrer">Open repository on GitHub ↗</a></p></header>
+ ${areaFacts(section,folder)}${section==="engineering-lab"?"":`<p><a class="info-pill" data-tone="green" href="${domainSite(section)}" target="_blank" rel="noopener noreferrer">Open library ↗</a></p>`}</header>
  ${section==="wishlist"&&!folder?wishlistEntries():""}
  ${section==="books"&&!folder?'<p><a class="info-pill books-resource" data-tone="violet" href="https://abhijitxroy.github.io/books/" target="_blank" rel="noopener noreferrer">Open the Books Library ↗</a></p>':""}
  <section class="topic-matches" id="moduleTopicMatches" aria-label="Matching topics" hidden></section>
