@@ -824,7 +824,18 @@ html[data-content-width="wide"] .reader-navigation{max-width:1440px}
 .aimate-links .aimate-architecture{background:#f8d56f;color:#2b210c;border-color:#f8d56f}
 .aimate-links a:hover{text-decoration:underline}
 .aimate-console{display:block;border:1px solid #75bad361;border-radius:9px;overflow:hidden;box-shadow:0 12px 30px #030b2159}
-.aimate-console img{display:block;width:100%;height:auto}
+.aimate-console{aspect-ratio:1760/942;background:#0d1b2c}
+.aimate-slide{display:none;width:100%;height:100%}
+.aimate-carousel:has(#aimate-slide-1:checked) .aimate-slide:nth-child(1),
+.aimate-carousel:has(#aimate-slide-2:checked) .aimate-slide:nth-child(2),
+.aimate-carousel:has(#aimate-slide-3:checked) .aimate-slide:nth-child(3),
+.aimate-carousel:has(#aimate-slide-4:checked) .aimate-slide:nth-child(4){display:block}
+.aimate-slide img{display:block;width:100%;height:100%;object-fit:contain}
+.aimate-dots{display:flex;justify-content:center;gap:8px;padding-top:8px}
+.aimate-dots input{appearance:none;display:grid;place-items:center;width:24px;height:24px;margin:0;border:0;border-radius:5px;background:transparent;cursor:pointer}
+.aimate-dots input::before{content:"";width:8px;height:8px;border-radius:50%;background:#728fb2}
+.aimate-dots input:checked::before{background:#bdeaff}
+.aimate-dots input:focus-visible,.aimate-slide:focus-visible{outline:2px solid #bdeaff;outline-offset:-3px}
 .aimate-heading .aimate-connections{color:#bfd4eb;font-size:.87rem}
 .aimate-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:clamp(14px,2.4vw,24px)}
 .aimate-content section{padding:11px 13px;border:1px solid var(--line);border-inline-start:3px solid var(--aimate-tone,var(--accent));border-radius:7px;background:color-mix(in srgb,var(--paper) 96%,var(--aimate-tone,var(--accent)))}
@@ -1949,9 +1960,20 @@ const aimatePortfolio=`
     <a class="aimate-architecture" href="https://github.com/abhijitxroy/aimate#architecture" target="_blank" rel="noopener noreferrer">Read the architecture ↗</a>
    </div>
   </div>
-  <a class="aimate-console" href="./assets/aimate-console.webp" target="_blank" rel="noopener noreferrer" aria-label="Open the full-size AiMate console image">
-   <img src="./assets/aimate-console.webp" width="1760" height="942" decoding="async" alt="AiMate console with a project sidebar, an example conversation, the composer and system monitor.">
-  </a>
+  <div class="aimate-carousel">
+   <div class="aimate-console">
+    <a class="aimate-slide" href="./assets/aimate-console.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Full AiMate console at full size"><img src="./assets/aimate-console.webp" width="1760" height="942" decoding="async" alt="AiMate console with a project sidebar, a sample conversation, the Askbar and system monitor."></a>
+    <a class="aimate-slide" href="./assets/aimate-console-projects.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Projects and recent chats at full size"><img src="./assets/aimate-console-projects.webp" width="298" height="413" decoding="async" alt="Projects, recent conversations and workspace tools in the AiMate sidebar."></a>
+    <a class="aimate-slide" href="./assets/aimate-console-conversation.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Sample conversation at full size"><img src="./assets/aimate-console-conversation.webp" width="1154" height="352" decoding="async" alt="A sample conversation where AiMate adds a follow-up task."></a>
+    <a class="aimate-slide" href="./assets/aimate-console-askbar.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Askbar at full size"><img src="./assets/aimate-console-askbar.webp" width="857" height="154" decoding="async" alt="AiMate Askbar with model and style selectors, private mode, formatting and attachments."></a>
+   </div>
+   <div class="aimate-dots" role="group" aria-label="AiMate console images">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-1" aria-label="Full AiMate console" checked>
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-2" aria-label="Projects and recent chats">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-3" aria-label="Sample conversation">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-4" aria-label="Askbar">
+   </div>
+  </div>
  </header>
  <div class="aimate-content">
   <section aria-labelledby="aimate-engineering"><h3 id="aimate-engineering">Engineering work</h3><p>Trace a failed build from Jenkins to related Jira issues and GitHub changes. Use repository files, build logs, or available artifacts to debug a problem and gather evidence. Review supplied secure development lifecycle (SDL) scan results and draft follow-up tasks.</p></section>
