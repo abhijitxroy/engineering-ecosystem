@@ -813,6 +813,27 @@ html[data-content-width="wide"] .reader-navigation{max-width:1440px}
  .engineering-repositories .fixed-table-scroll td:nth-child(3)::before{content:"Topics"}
 }
 
+.aimate-feature{overflow:hidden;border:1px solid color-mix(in srgb,var(--line),#6bbaff 34%);border-radius:12px;background:var(--paper)}
+.aimate-heading{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;gap:clamp(15px,3vw,36px);padding:clamp(18px,3vw,34px);background:radial-gradient(ellipse at right top,#163c62,transparent 68%),linear-gradient(110deg,#070f2d,#111b45);color:#eef6ff}
+.aimate-heading h2{font-size:clamp(2.7rem,5vw,4.6rem);line-height:1;letter-spacing:-.055em;margin:0 0 10px;color:#e2f2ff}
+.aimate-heading p{max-width:62ch;color:#dbe8fa;margin:0 0 10px}
+.aimate-heading .aimate-lead{color:#b4e6ff;font-weight:700;font-size:clamp(1rem,2vw,1.35rem)}
+.aimate-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.aimate-links a{display:inline-flex;padding:6px 11px;border:1px solid #6f9fc3;border-radius:6px;color:#e3f0ff;text-decoration:none;font-weight:700}
+.aimate-links .aimate-primary{background:#c1e7ff;color:#0a233a;border-color:#c1e7ff}
+.aimate-links a:hover{text-decoration:underline}
+.aimate-modes{display:grid;gap:8px}
+.aimate-modes section{padding:9px 11px;border:1px solid #75bad351;border-radius:7px;background:#42639c36}
+.aimate-modes h3{font-size:.92rem;color:#a9e9ff;margin:0 0 3px}
+.aimate-modes p{margin:0;font-size:.87rem}
+.aimate-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:clamp(14px,2.4vw,24px)}
+.aimate-content section{padding:11px 13px;border:1px solid var(--line);border-inline-start:3px solid var(--aimate-tone,var(--accent));border-radius:7px;background:color-mix(in srgb,var(--paper) 96%,var(--aimate-tone,var(--accent)))}
+.aimate-content section:nth-child(2){--aimate-tone:light-dark(#306d5b,#7edbb4)}
+.aimate-content section:nth-child(3){--aimate-tone:light-dark(#7355a4,#c5a6ff)}
+.aimate-content h3{font-size:.97rem;color:var(--ink);margin:0 0 4px}
+.aimate-content p{font-size:.87rem;color:var(--muted);margin:0}
+@media(max-width:800px){.aimate-heading{grid-template-columns:1fr}}
+@media(max-width:620px){.aimate-content{grid-template-columns:1fr}}
 </style></head><body><button type="button" class="skip-link" id="skipToContent">Skip to content</button><div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><h1>Engineering Ecosystem</h1></div><div class="nav-label">Library</div><a class="nav-item active" data-view="home" id="homeNav" href="#home"><svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span></a><div id="mainNav"></div></aside><div class="nav-scrim" id="navScrim" hidden></div><main class="main" id="main-content" tabindex="-1"><header class="topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button><div class="crumb" id="breadcrumb">Engineering Ecosystem / Overview</div><div class="site-controls"><button type="button" class="icon-control quick-guide-trigger" id="quickGuideButton" aria-label="Quick tour" title="Quick tour" aria-haspopup="dialog" aria-controls="quickGuideDialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-2-18a6 6 0 0 0-4 10.5c.7.6 1 1.3 1 2.5h6c0-1.2.3-1.9 1-2.5A6 6 0 0 0 12 3Z"/></svg></button><div class="settings">
 <button class="icon-control" type="button" id="settingsToggle" aria-label="Settings" title="Settings" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.5 2.2-1.4.8-2.2-.7-2 3.4 1.7 1.5v1.6L4 13.3l2 3.4 2.2-.7 1.4.8.4 2.2h4l.5-2.2 1.4-.8 2.2.7 2-3.4-1.7-1.5v-1.6L20 8.7l-2-3.4-2.2.7-1.4-.8-.4-2.2z"/><circle cx="12" cy="11" r="2.5"/></svg></button>
 <nav class="appearance-panel settings-panel" id="settingsPanel" aria-label="Personal tools" hidden><h2>Tools</h2>
@@ -1911,11 +1932,29 @@ const domainLink=domain=>routeFor("area",domain[0]);
 const externalRepo=slug=>'https://github.com/abhijitxroy/'+slug;
 const domainSite=slug=>"https://abhijitxroy.github.io/"+slug+"/";
 const tone=domain=>' data-domain-tone="'+domain[5]+'"';
-const portfolioWork=[
- ["AiMate","Public application","A local assistant for GitHub, Jira, and Jenkins. Built with FastAPI, SQLite, and browser JavaScript.","https://github.com/abhijitxroy/aimate",1,"View source"],
- ["Notification System Design","System design","A design walkthrough for delivering email, push, and SMS notifications.","https://abhijitxroy.github.io/software-architecture-system-design/#entry/design-app/messaging-systems/NotificationSystem.md",2,"Read the design"],
- ["Progressive Delivery","Release engineering","A guide to gradual rollout, release health, and recovery decisions.","https://abhijitxroy.github.io/devops-release-quality-engineering/#entry/ci-cd/progressive-delivery.md",4,"Read the guide"]
-];
+const aimatePortfolio=`
+<section class="aimate-feature" aria-labelledby="aimate-title">
+ <header class="aimate-heading">
+  <div>
+   <h2 id="aimate-title">AiMate</h2>
+   <p class="aimate-lead">A personal AI assistant for every team member</p>
+   <p>I built AiMate for engineering work at Intel. It gives each person a workspace they can return to for ongoing project investigations, routine reporting, and personal work notes, using the models and services their organization approves.</p>
+   <div class="aimate-links">
+    <a class="aimate-primary" href="https://github.com/abhijitxroy/aimate" target="_blank" rel="noopener noreferrer">View public source ↗</a>
+    <a href="https://github.com/abhijitxroy/aimate#architecture" target="_blank" rel="noopener noreferrer">Read the architecture ↗</a>
+   </div>
+  </div>
+  <div class="aimate-modes">
+   <section><h3>Cloud model choice</h3><p>Choose the approved model for the task. The organizational build supports Claude and GPT through Amazon Bedrock, OpenCode with Bedrock, and Gemini through Vertex AI.</p></section>
+   <section><h3>Local inference with Ollama</h3><p>Run an installed model on your machine when a cloud model is unavailable. Use saved notes and evidence offline. Fresh GitHub, Jira, Jenkins, and artifact reads still need network access and permissions.</p></section>
+  </div>
+ </header>
+ <div class="aimate-content">
+  <section aria-labelledby="aimate-engineering"><h3 id="aimate-engineering">Engineering work</h3><p>Trace a failed build from Jenkins to related Jira issues and GitHub changes. Use repository files, build logs, or available artifacts to debug a problem and gather evidence. Review supplied secure development lifecycle (SDL) scan results and draft follow-up tasks.</p></section>
+  <section aria-labelledby="aimate-workspace"><h3 id="aimate-workspace">Everyday work</h3><p>Organize conversations by project. Keep notes, tasks, and a diary so you can return to an investigation, draft a monthly status report, or assemble examples for a year-end performance review.</p></section>
+  <section aria-labelledby="aimate-review"><h3 id="aimate-review">Evidence and human review</h3><p>Use scoped connections to gather source evidence. AiMate proposes supported changes, such as a Jira comment, for review before writing to another system. It records confirmed actions for audit.</p></section>
+ </div>
+</section>`;
 function dashboard(){
  const journey=domainInfo.slice(0,7);
  const groups=[
@@ -1937,15 +1976,12 @@ function dashboard(){
    external(domainSite(d[0]),"Visit site ↗",' class="info-pill" data-tone="green" aria-label="'+esc(d[1])+' site"')+'</div>';
  };
  const repositoryRows=domainInfo.map(d=>'<tr role="row"><td role="cell">'+domainTitle(d)+'</td><td role="cell">'+esc(d[2])+'</td><td role="cell">'+esc(d[3])+'</td><td role="cell">'+access(d)+'</td></tr>').join("");
- const workCards=portfolioWork.map(([title,type,summary,url,icon,label])=>
-  '<article class="portfolio-example"'+tone(domainInfo[icon])+'><div class="portfolio-example-type">'+domainIcon(domainInfo[icon][6])+esc(type)+'</div><h3>'+esc(title)+'</h3><p>'+esc(summary)+'</p>'+
-  external(url,esc(label)+' <span aria-hidden="true">↗</span>',' class="portfolio-example-link"')+'</article>').join("");
  return '<div class="engineering-dashboard portfolio-dashboard">'+
-  '<section class="engineering-hero" aria-labelledby="engineering-title"><div class="engineering-hero-main"><div class="engineering-identity">'+domainIcon(domainInfo[1][6])+'<div><h1 id="engineering-title">Abhijit Roy</h1><p class="engineering-tagline">Engineering Ecosystem</p><p>Explore my public work in software architecture, cloud infrastructure, delivery, developer platforms, and AI engineering.</p><div class="portfolio-hero-links"><button type="button" data-portfolio-jump="repository-overview">Browse repositories <span aria-hidden="true">↓</span></button>'+external("https://github.com/abhijitxroy","GitHub profile ↗")+'</div></div></div>'+
+  '<section class="engineering-hero" aria-labelledby="engineering-title"><div class="engineering-hero-main"><div class="engineering-identity">'+domainIcon(domainInfo[1][6])+'<div><h1 id="engineering-title">Abhijit Roy</h1><p class="engineering-tagline">Engineering Ecosystem</p><p>Explore AiMate, my AI assistant for teams, and the engineering references behind my work.</p><div class="portfolio-hero-links"><button type="button" data-portfolio-jump="repository-overview">Browse repositories <span aria-hidden="true">↓</span></button>'+external("https://github.com/abhijitxroy","GitHub profile ↗")+'</div></div></div>'+
   '<dl class="portfolio-metrics" aria-label="Portfolio at a glance"><div><dt>Public libraries</dt><dd>'+journey.length+'</dd></div><div><dt>Technical entries</dt><dd>'+publicEntryCount.toLocaleString()+'</dd></div></dl></div></section>'+
+  aimatePortfolio+
   '<section class="engineering-panel engineering-repositories" id="repository-overview" tabindex="-1" aria-labelledby="repositories-title"><header class="portfolio-section-heading"><div><h2 id="repositories-title">Repositories</h2><p>Open the source on GitHub or visit its site.</p></div></header><div class="engineering-panel-body">'+
   '<table id="engineering-repositories" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Repository</th><th scope="col" role="columnheader">Focus</th><th scope="col" role="columnheader">Topics</th><th scope="col" role="columnheader">Links</th></tr></thead><tbody role="rowgroup">'+repositoryRows+'</tbody></table></div></section>'+
-  '<section class="portfolio-selected" aria-labelledby="selected-title"><header class="portfolio-section-heading"><div><h2 id="selected-title">Selected work</h2></div></header><div class="portfolio-examples">'+workCards+'</div></section>'+
   '<section class="engineering-journey" aria-labelledby="journey-title"><h2 id="journey-title">Engineering Journey</h2><ol>'+journey.map((d,i)=>'<li'+tone(d)+'><a href="'+domainLink(d)+'"><span class="engineering-step">'+(i+1)+'</span><strong>'+esc(d[1])+'</strong>'+domainIcon(d[6])+'<small>'+esc(d[4])+'</small></a></li>').join("")+'</ol></section>'+
   '<div class="engineering-panels engineering-middle">'+
   '<section class="engineering-panel engineering-map"><h2>Ecosystem Map</h2><div class="engineering-map-body"><div class="engineering-wheel" aria-hidden="true"><span>Engineering<br>Ecosystem</span></div><div class="engineering-map-groups">'+groups.map(([name,domains,color])=>'<div data-domain-tone="'+color+'"><h3>'+name+'</h3><ul>'+domains.map(d=>'<li><a href="'+domainLink(d)+'">'+esc(d[1])+'</a></li>').join("")+'</ul></div>').join("")+'</div></div></section>'+
