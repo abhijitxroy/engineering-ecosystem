@@ -814,18 +814,29 @@ html[data-content-width="wide"] .reader-navigation{max-width:1440px}
 }
 
 .aimate-feature{overflow:hidden;border:1px solid color-mix(in srgb,var(--line),#6bbaff 34%);border-radius:12px;background:var(--paper)}
-.aimate-heading{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);align-items:start;gap:clamp(15px,3vw,36px);padding:clamp(18px,3vw,34px);background:radial-gradient(ellipse at right top,#163c62,transparent 68%),linear-gradient(110deg,#070f2d,#111b45);color:#eef6ff}
+.aimate-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(15px,3vw,36px);padding:clamp(18px,3vw,34px);background:radial-gradient(ellipse at right top,#163c62,transparent 68%),linear-gradient(110deg,#070f2d,#111b45);color:#eef6ff}
 .aimate-heading h2{font-size:clamp(2rem,3.65vw,3.45rem);line-height:1;letter-spacing:-.055em;margin:0 0 10px;color:#e2f2ff}
 .aimate-heading p{max-width:62ch;color:#dbe8fa;margin:0 0 10px}
 .aimate-heading .aimate-lead{color:#b4e6ff;font-weight:700;font-size:clamp(1rem,2vw,1.35rem)}
 .aimate-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .aimate-links a{display:inline-flex;padding:6px 11px;border:1px solid #6f9fc3;border-radius:6px;color:#e3f0ff;text-decoration:none;font-weight:700}
-.aimate-links .aimate-primary{background:#c1e7ff;color:#0a233a;border-color:#c1e7ff}
+.aimate-links :is(.aimate-primary,.aimate-source){background:#c1e7ff;color:#0a233a;border-color:#c1e7ff}
+.aimate-links .aimate-architecture{background:#f8d56f;color:#2b210c;border-color:#f8d56f}
 .aimate-links a:hover{text-decoration:underline}
-.aimate-modes{display:grid;gap:8px}
-.aimate-modes section{padding:9px 11px;border:1px solid #75bad351;border-radius:7px;background:#42639c36}
-.aimate-modes h3{font-size:.92rem;color:#a9e9ff;margin:0 0 3px}
-.aimate-modes p{margin:0;font-size:.87rem}
+.aimate-console{display:block;border:1px solid #75bad361;border-radius:9px;overflow:hidden;box-shadow:0 12px 30px #030b2159}
+.aimate-console{aspect-ratio:1760/942;background:#0d1b2c}
+.aimate-slide{display:none;width:100%;height:100%}
+.aimate-carousel:has(#aimate-slide-1:checked) .aimate-slide:nth-child(1),
+.aimate-carousel:has(#aimate-slide-2:checked) .aimate-slide:nth-child(2),
+.aimate-carousel:has(#aimate-slide-3:checked) .aimate-slide:nth-child(3),
+.aimate-carousel:has(#aimate-slide-4:checked) .aimate-slide:nth-child(4){display:block}
+.aimate-slide img{display:block;width:100%;height:100%;object-fit:contain}
+.aimate-dots{display:flex;justify-content:center;gap:8px;padding-top:8px}
+.aimate-dots input{appearance:none;display:grid;place-items:center;width:24px;height:24px;margin:0;border:0;border-radius:5px;background:transparent;cursor:pointer}
+.aimate-dots input::before{content:"";width:8px;height:8px;border-radius:50%;background:#728fb2}
+.aimate-dots input:checked::before{background:#bdeaff}
+.aimate-dots input:focus-visible,.aimate-slide:focus-visible{outline:2px solid #bdeaff;outline-offset:-3px}
+.aimate-heading .aimate-connections{color:#bfd4eb;font-size:.87rem}
 .aimate-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:clamp(14px,2.4vw,24px)}
 .aimate-content section{padding:11px 13px;border:1px solid var(--line);border-inline-start:3px solid var(--aimate-tone,var(--accent));border-radius:7px;background:color-mix(in srgb,var(--paper) 96%,var(--aimate-tone,var(--accent)))}
 .aimate-content section:nth-child(2){--aimate-tone:light-dark(#306d5b,#7edbb4)}
@@ -1942,15 +1953,26 @@ const aimatePortfolio=`
    <h2 id="aimate-title"><img class="aimate-mark" alt="" width="64" height="64" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJsdWUiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agc3RvcC1jb2xvcj0iIzA4NzhjYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzIwNGY5NyIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxtYXNrIGlkPSJvdmVybGFwIj4KICAgICAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSIjZmZmIi8+CiAgICAgIDxwYXRoIGQ9Ik0xMiA0NiAyNSAxOCAzOCA0Nk0xOCAzNGgxNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogICAgPC9tYXNrPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0idXJsKCNibHVlKSIvPgogIDxwYXRoIGQ9Ik0yOCA0NlYyMmwxMiAxMiAxMi0xMnYyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjYjlkZGZmIiBzdHJva2Utd2lkdGg9IjUuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBtYXNrPSJ1cmwoI292ZXJsYXApIi8+CiAgPHBhdGggZD0iTTEyIDQ2IDI1IDE4IDM4IDQ2TTE4IDM0aDE0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNS41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPC9zdmc+Cg=="><span>AiMate</span></h2>
    <p class="aimate-lead">A personal AI assistant for every team member</p>
    <p>I built AiMate for engineering work at Intel. It gives each person a workspace they can return to for ongoing project investigations, routine reporting, and personal work notes, using the models and services their organization approves.</p>
+   <p class="aimate-connections">Intel AiMate uses Claude and GPT through Amazon Bedrock, with Ollama for on-device inference. The public edition supports personal ChatGPT, Anthropic and AWS Bedrock connections.</p>
    <div class="aimate-links">
     <a class="aimate-primary" href="https://abhijitxroy.github.io/aimate/" target="_blank" rel="noopener noreferrer">Try the public preview ↗</a>
-    <a href="https://github.com/abhijitxroy/aimate" target="_blank" rel="noopener noreferrer">View public source ↗</a>
-    <a href="https://github.com/abhijitxroy/aimate#architecture" target="_blank" rel="noopener noreferrer">Read the architecture ↗</a>
+    <a class="aimate-source" href="https://github.com/abhijitxroy/aimate" target="_blank" rel="noopener noreferrer">View public source ↗</a>
+    <a class="aimate-architecture" href="https://github.com/abhijitxroy/aimate#architecture" target="_blank" rel="noopener noreferrer">Read the architecture ↗</a>
    </div>
   </div>
-  <div class="aimate-modes">
-   <section><h3>Cloud model choice</h3><p>The Intel edition uses Claude and GPT through Amazon Bedrock. The public edition supports personal ChatGPT and Anthropic connections, plus Amazon Bedrock with your own AWS credentials.</p></section>
-   <section><h3>Local inference with Ollama</h3><p>Run an installed model on your machine when a cloud model is unavailable. Use saved notes and evidence offline. Fresh GitHub, Jira, Jenkins, and artifact reads still need network access and permissions.</p></section>
+  <div class="aimate-carousel">
+   <div class="aimate-console">
+    <a class="aimate-slide" href="./assets/aimate-console.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Full AiMate console at full size"><img src="./assets/aimate-console.webp" width="1760" height="942" decoding="async" alt="AiMate console with a project sidebar, a sample conversation, the Askbar and system monitor."></a>
+    <a class="aimate-slide" href="./assets/aimate-console-projects.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Projects and recent chats at full size"><img src="./assets/aimate-console-projects.webp" width="298" height="413" decoding="async" alt="Projects, recent conversations and workspace tools in the AiMate sidebar."></a>
+    <a class="aimate-slide" href="./assets/aimate-console-conversation.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Sample conversation at full size"><img src="./assets/aimate-console-conversation.webp" width="1154" height="352" decoding="async" alt="A sample conversation where AiMate adds a follow-up task."></a>
+    <a class="aimate-slide" href="./assets/aimate-console-askbar.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Askbar at full size"><img src="./assets/aimate-console-askbar.webp" width="857" height="154" decoding="async" alt="AiMate Askbar with model and style selectors, private mode, formatting and attachments."></a>
+   </div>
+   <div class="aimate-dots" role="group" aria-label="AiMate console images">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-1" aria-label="Full AiMate console" checked>
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-2" aria-label="Projects and recent chats">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-3" aria-label="Sample conversation">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-4" aria-label="Askbar">
+   </div>
   </div>
  </header>
  <div class="aimate-content">
