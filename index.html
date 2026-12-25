@@ -827,12 +827,19 @@ html[data-content-width="wide"] .reader-navigation{max-width:1440px}
 .aimate-console{display:block;border:1px solid #75bad361;border-radius:9px;overflow:hidden;box-shadow:0 12px 30px #030b2159}
 .aimate-console{aspect-ratio:1760/942;background:#0d1b2c}
 .aimate-slide{display:none;width:100%;height:100%}
-.aimate-carousel:has(#aimate-slide-1:checked) .aimate-slide:nth-child(1),
-.aimate-carousel:has(#aimate-slide-2:checked) .aimate-slide:nth-child(2),
-.aimate-carousel:has(#aimate-slide-3:checked) .aimate-slide:nth-child(3),
-.aimate-carousel:has(#aimate-slide-4:checked) .aimate-slide:nth-child(4){display:block}
+.aimate-carousel:has(#aimate-slide-overview:checked) [data-aimate-slide="overview"],
+.aimate-carousel:has(#aimate-slide-askbar:checked) [data-aimate-slide="askbar"],
+.aimate-carousel:has(#aimate-slide-final-review:checked) [data-aimate-slide="final-review"],
+.aimate-carousel:has(#aimate-slide-settings:checked) [data-aimate-slide="settings"],
+.aimate-carousel:has(#aimate-slide-appearance:checked) [data-aimate-slide="appearance"],
+.aimate-carousel:has(#aimate-slide-usage:checked) [data-aimate-slide="usage"],
+.aimate-carousel:has(#aimate-slide-tools:checked) [data-aimate-slide="tools"],
+.aimate-carousel:has(#aimate-slide-todo:checked) [data-aimate-slide="todo"],
+.aimate-carousel:has(#aimate-slide-utilities:checked) [data-aimate-slide="utilities"],
+.aimate-carousel:has(#aimate-slide-favorites:checked) [data-aimate-slide="favorites"],
+.aimate-carousel:has(#aimate-slide-diary:checked) [data-aimate-slide="diary"]{display:block}
 .aimate-slide img{display:block;width:100%;height:100%;object-fit:contain}
-.aimate-dots{display:flex;justify-content:center;gap:8px;padding-top:8px}
+.aimate-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding-top:8px}
 .aimate-dots input{appearance:none;display:grid;place-items:center;width:24px;height:24px;margin:0;border:0;border-radius:5px;background:transparent;cursor:pointer}
 .aimate-dots input::before{content:"";width:8px;height:8px;border-radius:50%;background:#728fb2}
 .aimate-dots input:checked::before{background:#bdeaff}
@@ -1963,16 +1970,30 @@ const aimatePortfolio=`
   </div>
   <div class="aimate-carousel">
    <div class="aimate-console">
-    <a class="aimate-slide" href="./assets/aimate-console.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Full AiMate console at full size"><img src="./assets/aimate-console.webp" width="1760" height="942" decoding="async" alt="AiMate console with a project sidebar, a sample conversation, the Askbar and system monitor."></a>
-    <a class="aimate-slide" href="./assets/aimate-console-projects.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Projects and recent chats at full size"><img src="./assets/aimate-console-projects.webp" width="298" height="413" decoding="async" alt="Projects, recent conversations and workspace tools in the AiMate sidebar."></a>
-    <a class="aimate-slide" href="./assets/aimate-console-conversation.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Sample conversation at full size"><img src="./assets/aimate-console-conversation.webp" width="1154" height="352" decoding="async" alt="A sample conversation where AiMate adds a follow-up task."></a>
-    <a class="aimate-slide" href="./assets/aimate-console-askbar.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Askbar at full size"><img src="./assets/aimate-console-askbar.webp" width="857" height="154" decoding="async" alt="AiMate Askbar with model and style selectors, private mode, formatting and attachments."></a>
+    <a class="aimate-slide" data-aimate-slide="overview" href="./assets/aimate-walkthrough-overview.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Full AiMate console at full size"><img src="./assets/aimate-walkthrough-overview.webp" width="1915" height="1027" decoding="async" alt="AiMate workspace with projects, an example review, the Askbar and system monitor."></a>
+    <a class="aimate-slide" data-aimate-slide="askbar" href="./assets/aimate-walkthrough-askbar.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Ask AiMate bar at full size"><img src="./assets/aimate-walkthrough-askbar.webp" width="865" height="181" decoding="async" alt="Askbar with formatting controls, model selection, Final Review and attachments."></a>
+    <a class="aimate-slide" data-aimate-slide="final-review" href="./assets/aimate-walkthrough-final-review.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Final Review at full size"><img src="./assets/aimate-walkthrough-final-review.webp" width="917" height="935" decoding="async" alt="Final Review settings with reviewer slots and a lead model selector."></a>
+    <a class="aimate-slide" data-aimate-slide="settings" href="./assets/aimate-walkthrough-settings.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Connections &amp; settings at full size"><img src="./assets/aimate-walkthrough-settings.webp" width="916" height="929" decoding="async" alt="Connections and settings showing provider setup and model policy."></a>
+    <a class="aimate-slide" data-aimate-slide="appearance" href="./assets/aimate-walkthrough-appearance.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Appearance at full size"><img src="./assets/aimate-walkthrough-appearance.webp" width="772" height="936" decoding="async" alt="Appearance settings with theme previews, typography and transparency controls."></a>
+    <a class="aimate-slide" data-aimate-slide="usage" href="./assets/aimate-walkthrough-usage.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Usage &amp; billing at full size"><img src="./assets/aimate-walkthrough-usage.webp" width="921" height="705" decoding="async" alt="Sample model spend, token usage, call counts and monthly budget."></a>
+    <a class="aimate-slide" data-aimate-slide="tools" href="./assets/aimate-walkthrough-tools.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Tools at full size"><img src="./assets/aimate-walkthrough-tools.webp" width="321" height="1026" decoding="async" alt="Workspace sidebar with sample projects, recent chats and shortcuts for personal tools."></a>
+    <a class="aimate-slide" data-aimate-slide="todo" href="./assets/aimate-walkthrough-todo.webp" target="_blank" rel="noopener noreferrer" aria-label="Open To-do at full size"><img src="./assets/aimate-walkthrough-todo.webp" width="1093" height="938" decoding="async" alt="To-do workspace with a task form, filters and sample completed tasks."></a>
+    <a class="aimate-slide" data-aimate-slide="utilities" href="./assets/aimate-walkthrough-utilities.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Utilities at full size"><img src="./assets/aimate-walkthrough-utilities.webp" width="595" height="926" decoding="async" alt="Utilities including document formatting, calculator, reports and morning briefing."></a>
+    <a class="aimate-slide" data-aimate-slide="favorites" href="./assets/aimate-walkthrough-favorites.webp" target="_blank" rel="noopener noreferrer" aria-label="Open Favorite messages at full size"><img src="./assets/aimate-walkthrough-favorites.webp" width="784" height="580" decoding="async" alt="A sample saved message with a pull request summary."></a>
+    <a class="aimate-slide" data-aimate-slide="diary" href="./assets/aimate-walkthrough-diary.webp" target="_blank" rel="noopener noreferrer" aria-label="Open My Diary at full size"><img src="./assets/aimate-walkthrough-diary.webp" width="771" height="519" decoding="async" alt="My Diary with a reusable note, search, and saved prompts."></a>
    </div>
    <div class="aimate-dots" role="group" aria-label="AiMate console images">
-    <input type="radio" name="aimate-console-slide" id="aimate-slide-1" aria-label="Full AiMate console" checked>
-    <input type="radio" name="aimate-console-slide" id="aimate-slide-2" aria-label="Projects and recent chats">
-    <input type="radio" name="aimate-console-slide" id="aimate-slide-3" aria-label="Sample conversation">
-    <input type="radio" name="aimate-console-slide" id="aimate-slide-4" aria-label="Askbar">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-overview" aria-label="Full AiMate console" title="Full AiMate console" checked>
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-askbar" aria-label="Ask AiMate bar" title="Ask AiMate bar">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-final-review" aria-label="Final Review" title="Final Review">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-settings" aria-label="Connections &amp; settings" title="Connections &amp; settings">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-appearance" aria-label="Appearance" title="Appearance">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-usage" aria-label="Usage &amp; billing" title="Usage &amp; billing">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-tools" aria-label="Tools" title="Tools">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-todo" aria-label="To-do" title="To-do">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-utilities" aria-label="Utilities" title="Utilities">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-favorites" aria-label="Favorite messages" title="Favorite messages">
+    <input type="radio" name="aimate-console-slide" id="aimate-slide-diary" aria-label="My Diary" title="My Diary">
    </div>
   </div>
  </header>
